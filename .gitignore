@@ -1,0 +1,12 @@
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Python / data scratch files (keep clean datasets/notebooks intentional)
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
