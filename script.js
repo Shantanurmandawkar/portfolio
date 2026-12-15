@@ -1,118 +1,149 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const body = document.body;
+
     // 1. Mobile Menu Toggle
     const mobileBtn = document.querySelector('.mobile-btn');
     const navLinks = document.querySelector('.nav-links');
-    
-    mobileBtn.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        const icon = mobileBtn.querySelector('i');
-        if(navLinks.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-            mobileBtn.setAttribute('aria-expanded', 'true');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-            mobileBtn.setAttribute('aria-expanded', 'false');
-        }
-    });
 
-    // Close mobile menu when a link is clicked
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            mobileBtn.querySelector('i').classList.remove('fa-times');
-            mobileBtn.querySelector('i').classList.add('fa-bars');
-            mobileBtn.setAttribute('aria-expanded', 'false');
+    const setMenuState = (isOpen) => {
+        if (!mobileBtn || !navLinks) return;
+        navLinks.classList.toggle('active', isOpen);
+        const icon = mobileBtn.querySelector('i');
+        if (icon) {
+            icon.classList.toggle('fa-bars', !isOpen);
+            icon.classList.toggle('fa-times', isOpen);
+        }
+        mobileBtn.setAttribute('aria-expanded', String(isOpen));
+    };
+
+    if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+            setMenuState(!navLinks.classList.contains('active'));
         });
-    });
+
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+            link.addEventListener('click', () => setMenuState(false));
+        });
+    }
 
     // 2. Dark Mode Toggle
     const themeBtn = document.querySelector('.theme-btn');
-    const body = document.body;
-    const themeIcon = themeBtn.querySelector('i');
+    const themeIcon = themeBtn ? themeBtn.querySelector('i') : null;
 
-    // Check for saved theme preference
-    const currentTheme = localStorage.getItem('theme');
-    if (currentTheme === 'dark') {
-        body.classList.add('dark-mode');
-        themeIcon.classList.replace('fa-moon', 'fa-sun');
-    }
-
-    themeBtn.addEventListener('click', () => {
-        body.classList.toggle('dark-mode');
-        if (body.classList.contains('dark-mode')) {
-            themeIcon.classList.replace('fa-moon', 'fa-sun');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            themeIcon.classList.replace('fa-sun', 'fa-moon');
-            localStorage.setItem('theme', 'light');
+    const applyTheme = (isDark) => {
+        body.classList.toggle('dark-mode', isDark);
+        if (themeIcon) {
+            themeIcon.classList.toggle('fa-moon', !isDark);
+            themeIcon.classList.toggle('fa-sun', isDark);
         }
-    });
-
-    // 3. Scroll Reveal Animations
-    const reveals = document.querySelectorAll('.reveal');
-    const revealOptions = {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px"
+        if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', String(isDark));
+        }
     };
 
-    const revealOnScroll = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                observer.unobserve(entry.target); 
+    try {
+        const savedTheme = window.localStorage.getItem('theme');
+        if (savedTheme === 'dark' || savedTheme === 'light') {
+            applyTheme(savedTheme === 'dark');
+        }
+    } catch (_) {
+        // Ignore storage errors
+    }
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const isDark = !body.classList.contains('dark-mode');
+            applyTheme(isDark);
+            try {
+                window.localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            } catch (_) {
+                // Ignore storage errors
             }
         });
-    }, revealOptions);
+    }
 
-    reveals.forEach(reveal => {
-        revealOnScroll.observe(reveal);
-    });
+    // 3. Scroll Reveal (progressive enhancement; never hides visible sections)
+    const reveals = document.querySelectorAll('.reveal');
+    const prefersReducedMotion =
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // 4. AJAX Form Submission (Prevents page reload)
+    if (!prefersReducedMotion && 'IntersectionObserver' in window && reveals.length > 0) {
+        body.classList.add('reveal-init');
+
+        const markVisible = () => {
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            reveals.forEach((el) => {
+                if (el.getBoundingClientRect().top < vh * 0.98) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.02 }
+        );
+
+        reveals.forEach((el) => observer.observe(el));
+        window.addEventListener('scroll', markVisible, { passive: true });
+        window.addEventListener('hashchange', markVisible);
+        window.requestAnimationFrame(markVisible);
+    }
+
+    // 4. AJAX Form Submission
     const contactForm = document.getElementById('contact-form');
     const formStatus = document.getElementById('form-status');
+    let statusTimeoutId = null;
+
+    const showStatus = (message, type) => {
+        if (!formStatus) return;
+        if (statusTimeoutId) window.clearTimeout(statusTimeoutId);
+        formStatus.textContent = message;
+        formStatus.className = `form-status ${type}`;
+        statusTimeoutId = window.setTimeout(() => {
+            formStatus.className = 'form-status';
+            formStatus.textContent = '';
+        }, 5000);
+    };
 
     if (contactForm) {
-        contactForm.addEventListener('submit', async function(event) {
-            event.preventDefault(); 
-            
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
             const submitBtn = contactForm.querySelector('.submit-btn');
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin"></i>';
-            submitBtn.disabled = true;
+            const originalBtnText = submitBtn ? submitBtn.innerHTML : 'Send Message';
 
-            const data = new FormData(contactForm);
+            if (submitBtn) {
+                submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
+                submitBtn.disabled = true;
+            }
 
             try {
                 const response = await fetch(contactForm.action, {
-                    method: contactForm.method,
-                    body: data,
-                    headers: {
-                        'Accept': 'application/json'
-                    }
+                    method: contactForm.method || 'POST',
+                    body: new FormData(contactForm),
+                    headers: { Accept: 'application/json' }
                 });
 
                 if (response.ok) {
-                    formStatus.textContent = "Thank you! Your message has been sent successfully.";
-                    formStatus.className = "form-status success";
-                    contactForm.reset(); 
+                    showStatus('Thank you! Your message has been sent successfully.', 'success');
+                    contactForm.reset();
                 } else {
-                    formStatus.textContent = "Oops! There was a problem submitting your form.";
-                    formStatus.className = "form-status error";
+                    showStatus('There was a problem submitting your form. Please try again.', 'error');
                 }
-            } catch (error) {
-                formStatus.textContent = "Oops! There was a problem submitting your form.";
-                formStatus.className = "form-status error";
+            } catch (_) {
+                showStatus('Network error while sending your message. Please try again.', 'error');
             } finally {
-                submitBtn.innerHTML = originalBtnText;
-                submitBtn.disabled = false;
-                
-                // Hide the message after 5 seconds
-                setTimeout(() => {
-                    formStatus.className = "form-status";
-                }, 5000);
+                if (submitBtn) {
+                    submitBtn.innerHTML = originalBtnText;
+                    submitBtn.disabled = false;
+                }
             }
         });
     }
