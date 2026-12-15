@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+
     <!-- SEO & Social Sharing Metadata -->
-    <title>Shantanu R. Mandawkar | Data Analyst & Support Engineer</title>
-    <meta name="description" content="Portfolio of Shantanu R. Mandawkar, Data Analyst and Application Support Engineer based in Pune.">
-    <meta property="og:title" content="Shantanu R. Mandawkar - Portfolio">
-    <meta property="og:description" content="Data Analyst and Application Support Engineer with expertise in Python, SQL, and Power BI.">
-    <meta property="og:image" content="https://via.placeholder.com/1200x630"> <!-- REMINDER: Replace with a link to your preview image -->
-    <meta property="og:url" content="https://shantanu-mandawkar.netlify.app"> <!-- REMINDER: Replace with your actual deployed URL -->
-    
+    <title>Shantanu R. Mandawkar | Data Analyst &amp; Application Support Engineer</title>
+    <meta name="description" content="Portfolio of Shantanu R. Mandawkar, Data Analyst and Application Support Engineer in Pune experienced with Python, SQL, Power BI, and enterprise application operations.">
+    <meta property="og:title" content="Shantanu R. Mandawkar — Data Analyst &amp; Application Support Engineer">
+    <meta property="og:description" content="Data analytics, reporting dashboards, and reliable application support across 200+ users.">
+    <!-- Replace with a real 1200x630 image in your repo once added -->
+    <meta property="og:image" content="https://shantanu-mandawkar.netlify.app/profile.jpg">
+    <meta property="og:url" content="https://shantanu-mandawkar.netlify.app">
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3135/3135679.png">
 
@@ -36,50 +37,50 @@
                     <a href="#projects">Projects</a>
                     <a href="#contact">Contact</a>
                 </div>
-                <button class="theme-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">
+                <button type="button" class="theme-btn" aria-label="Toggle Dark Mode" aria-pressed="false" title="Toggle Theme">
                     <i class="fas fa-moon"></i>
                 </button>
-                <button class="mobile-btn" aria-label="Toggle Menu">
+                <button type="button" class="mobile-btn" aria-label="Toggle Menu" aria-expanded="false">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
     </nav>
 
-    <div class="container">
+    <main class="container">
         <!-- Hero Section -->
-        <header class="hero reveal">
+        <section class="hero reveal" aria-label="Introduction">
             <div class="hero-text">
                 <h1>Hi, I'm <br><span>Shantanu</span></h1>
-                <p class="subtitle">Data Analyst & Application Support Engineer transforming raw data into actionable insights and ensuring seamless technical operations.</p>
+                <p class="subtitle">Data Analyst &amp; Application Support Engineer in Pune turning raw datasets into clear reports and keeping business applications running smoothly.</p>
                 <div class="btn-group">
-                    <a href="#contact" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Hire Me</a>
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-folder-open"></i> View Projects</a>
+                    <a href="#contact" class="btn btn-secondary"><i class="fas fa-paper-plane"></i> Contact Me</a>
                     <a href="shantanu_mandawkar_modern_resume.pdf" download class="btn btn-secondary"><i class="fas fa-download"></i> Download CV</a>
                 </div>
             </div>
-            <!-- Fixed image extension and added loading="eager" for LCP optimization -->
-            <img src="profile.jpg" alt="Shantanu R. Mandawkar" class="hero-img" loading="eager">
-        </header>
+            <img src="profile.jpg" alt="Shantanu R. Mandawkar" class="hero-img" width="280" height="280" loading="eager">
+        </section>
 
         <!-- About Section -->
         <section id="about" class="reveal">
-            <h2 class="section-title">Professional Objective</h2>
+            <h2 class="section-title">About Me</h2>
             <p class="about-text">
-                Analytical and detail-driven data analyst with experience in data visualization, statistical modeling, and dashboard creation. Skilled in Python, Excel, SQL, and Power BI. Looking to contribute to data-driven projects in a forward-thinking organization by building scalable backend systems and leveraging strong debugging skills.
+                MCA graduate with hands-on experience in data analysis, visualization, and application support across public-sector and enterprise environments. I work with Python, SQL, Excel, and Power BI to clean and analyze data while troubleshooting production workflows and supporting teams of 200+ users.
             </p>
         </section>
 
         <!-- Skills Section -->
         <section id="skills" class="reveal">
-            <h2 class="section-title">Technical Expertise</h2>
+            <h2 class="section-title">Technical Skills</h2>
             <div class="skills-wrapper">
-                <span class="skill-badge"><i class="fas fa-file-excel" style="color: #107c41;"></i> Excel</span>
-                <span class="skill-badge"><i class="fas fa-chart-bar" style="color: #f2c811;"></i> Power BI</span>
-                <span class="skill-badge"><i class="fab fa-python" style="color: #3776ab;"></i> Python (pandas)</span>
-                <span class="skill-badge"><i class="fas fa-database" style="color: #00758f;"></i> SQL / MySQL</span>
-                <span class="skill-badge"><i class="fas fa-broom"></i> Data Cleaning</span>
-                <span class="skill-badge"><i class="fas fa-search-chart"></i> EDA</span>
-                <span class="skill-badge"><i class="fab fa-java" style="color: #f89820;"></i> Java & C++</span>
+                <span class="skill-badge"><i class="fab fa-python" style="color: #3776ab;" aria-hidden="true"></i> Python (pandas, matplotlib)</span>
+                <span class="skill-badge"><i class="fas fa-database" style="color: #00758f;" aria-hidden="true"></i> SQL (MySQL, SQLite)</span>
+                <span class="skill-badge"><i class="fas fa-chart-bar" style="color: #b45309;" aria-hidden="true"></i> Power BI</span>
+                <span class="skill-badge"><i class="fas fa-file-excel" style="color: #107c41;" aria-hidden="true"></i> Excel</span>
+                <span class="skill-badge"><i class="fas fa-broom" aria-hidden="true"></i> Data Cleaning &amp; EDA</span>
+                <span class="skill-badge"><i class="fas fa-chart-line" aria-hidden="true"></i> KPI Tracking &amp; Chart.js</span>
+                <span class="skill-badge"><i class="fab fa-java" style="color: #c2410c;" aria-hidden="true"></i> Java &amp; C++</span>
             </div>
         </section>
 
@@ -87,81 +88,92 @@
         <section id="experience" class="reveal">
             <h2 class="section-title">Work Experience</h2>
             <div class="grid">
-                <div class="card">
-                    <h3><i class="fas fa-briefcase"></i> Technical Assistant</h3>
-                    <div class="meta">MSFC Ltd, Pune | 2026 - Present</div>
+                <article class="card">
+                    <h3><i class="fas fa-briefcase" aria-hidden="true"></i> Technical Assistant</h3>
+                    <div class="meta">MSFC Ltd, Pune | 2026 &ndash; Present</div>
                     <ul>
-                        <li>Provide comprehensive technical support and assist in the management of daily operations.</li>
-                        <li>Maintain, monitor, and troubleshoot internal technical systems and databases.</li>
+                        <li>Provide daily technical support and assist with operational workflows.</li>
+                        <li>Monitor, maintain, and troubleshoot internal technical systems and databases.</li>
                     </ul>
-                </div>
-                
-                <div class="card">
-                    <h3><i class="fas fa-laptop-medical"></i> Application Support Engineer</h3>
-                    <div class="meta">DMER | 2025 - 2026</div>
-                    <ul>
-                        <li>Administrator for 6 projects: E-office, SLCMS, E-aushadi, E-upakaran, Medleaper, and Nextgen Hospital.</li>
-                        <li>Technical Associate Engineer providing support for over 200 employees.</li>
-                        <li>Delivered 100% success rate in executing technology for business meetings.</li>
-                        <li>Managed Application Upgrades and Digital Signatures.</li>
-                    </ul>
-                </div>
+                </article>
 
-                <div class="card">
-                    <h3><i class="fas fa-server"></i> Support Engineer</h3>
-                    <div class="meta">ABS India PVT LTD (BARC) | 2024 - 2025</div>
+                <article class="card">
+                    <h3><i class="fas fa-laptop-medical" aria-hidden="true"></i> Application Support Engineer</h3>
+                    <div class="meta">DMER | 2025 &ndash; 2026</div>
                     <ul>
-                        <li>E-office Administrator; Technical Associate Engineer for over 200 employees.</li>
-                        <li>Delivered 100% success rate in executing technology for business meetings.</li>
-                        <li>Managed Application Upgrades and Digital Signatures.</li>
+                        <li>Supported and administered 6 systems: E-office, SLCMS, E-aushadi, E-upakaran, Medleaper, and Nextgen Hospital.</li>
+                        <li>Provided technical support for 200+ employees and coordinated application upgrades and digital signatures.</li>
+                        <li>Supported live operational and business meetings with reliable technical execution.</li>
                     </ul>
-                </div>
+                </article>
+
+                <article class="card">
+                    <h3><i class="fas fa-server" aria-hidden="true"></i> Support Engineer</h3>
+                    <div class="meta">ABS India PVT LTD (BARC) | 2024 &ndash; 2025</div>
+                    <ul>
+                        <li>Administered E-office workflows and supported 200+ users as Technical Associate Engineer.</li>
+                        <li>Handled application upgrades, digital signature setup, and meeting tech support.</li>
+                    </ul>
+                </article>
             </div>
         </section>
 
         <!-- Projects Section -->
         <section id="projects" class="reveal">
-            <h2 class="section-title">Key Projects</h2>
+            <h2 class="section-title">Projects</h2>
             <div class="grid">
-                <div class="card">
-                    <h3><i class="fas fa-chart-pie"></i> Career Insights Dashboard</h3>
-                    <div class="meta">Power BI, Python, matplotlib</div>
+                <article class="card">
+                    <h3><i class="fas fa-chart-pie" aria-hidden="true"></i> Career Insights Dashboard</h3>
+                    <div class="meta">Power BI &bull; Python &bull; matplotlib</div>
                     <ul>
-                        <li>Collected user questionnaire data to determine domain interest patterns.</li>
-                        <li>Built interactive dashboards to visualize career-match trends.</li>
+                        <li><strong>Problem:</strong> Survey responses arrived with inconsistent formatting and no structured view of career-domain alignment.</li>
+                        <li><strong>Approach &amp; Outcome:</strong> Cleaned and grouped [REPLACE: e.g., 450] survey responses across [REPLACE: e.g., 6] career domains in Python, then built interactive Power BI and matplotlib views with domain filters.</li>
+                        <li>
+                            <a href="[REPLACE_WITH_GITHUB_REPO_URL]" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+                            &bull;
+                            <a href="[REPLACE_WITH_DASHBOARD_OR_PREVIEW_URL]" target="_blank" rel="noopener noreferrer">Dashboard / Preview</a>
+                        </li>
                     </ul>
-                </div>
-                <div class="card">
-                    <h3><i class="fas fa-users"></i> Social Impact Analysis</h3>
-                    <div class="meta">Python, Data Correlation</div>
+                </article>
+
+                <article class="card">
+                    <h3><i class="fas fa-users" aria-hidden="true"></i> Social Impact Analysis</h3>
+                    <div class="meta">Python &bull; Statistical Correlation &bull; Data Visualization</div>
                     <ul>
-                        <li>Performed impact assessment using pre/post activity data from community programs.</li>
-                        <li>Analyzed correlations and visualized changes in beneficiary metrics.</li>
+                        <li><strong>Problem:</strong> Pre- and post-program community records lacked a standardized comparison across beneficiary cohorts.</li>
+                        <li><strong>Approach &amp; Outcome:</strong> Compared baseline and follow-up records across [REPLACE: e.g., 300] participants and [REPLACE: e.g., 5] metrics in Python, evaluating correlations to highlight key shifts.</li>
+                        <li>
+                            <a href="[REPLACE_WITH_GITHUB_REPO_URL]" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+                            &bull;
+                            <a href="[REPLACE_WITH_NOTEBOOK_URL]" target="_blank" rel="noopener noreferrer">Notebook</a>
+                        </li>
                     </ul>
-                </div>
+                </article>
             </div>
         </section>
 
         <!-- Education Section -->
         <section id="education" class="reveal">
-            <h2 class="section-title">Education & Certifications</h2>
+            <h2 class="section-title">Education &amp; Certifications</h2>
             <div class="grid">
-                <div class="card">
-                    <h3><i class="fas fa-graduation-cap"></i> Academics</h3>
+                <article class="card">
+                    <h3><i class="fas fa-graduation-cap" aria-hidden="true"></i> Education</h3>
                     <ul>
-                        <li><strong>MCA</strong> - PES Modern College of Engineering, Pune (2025)</li>
-                        <li><strong>BCA</strong> - Sardar Patel Mahavidyalaya (2023)</li>
-                        <li><strong>HSC</strong> - Janta Mahavidyalaya (2020)</li>
+                        <li><strong>MCA</strong> &mdash; PES Modern College of Engineering, Pune (2025)</li>
+                        <li><strong>BCA</strong> &mdash; Sardar Patel Mahavidyalaya, Chandrapur (2023)</li>
+                        <li><strong>HSC</strong> &mdash; Janta Mahavidyalaya, Chandrapur (2020)</li>
+                        <li><strong>ICSE</strong> &mdash; Vianney Vidya Mandir, Ghugus (2017)</li>
                     </ul>
-                </div>
-                <div class="card">
-                    <h3><i class="fas fa-certificate"></i> Certifications</h3>
+                </article>
+
+                <article class="card">
+                    <h3><i class="fas fa-certificate" aria-hidden="true"></i> Certifications</h3>
                     <ul>
-                        <li>Data Science for Engineering - NPTEL</li>
-                        <li>Data Analysis - Microsoft & LinkedIn</li>
-                        <li>C++ & Java Training - IIT Bombay</li>
+                        <li>Data Science for Engineering &mdash; NPTEL</li>
+                        <li>Data Analysis &mdash; Microsoft &amp; LinkedIn</li>
+                        <li>C++ &amp; Java Training &mdash; IIT Bombay</li>
                     </ul>
-                </div>
+                </article>
             </div>
         </section>
 
@@ -169,37 +181,35 @@
         <section id="contact" class="reveal">
             <h2 class="section-title">Get In Touch</h2>
             <div class="contact-container">
-                <!-- Added id="contact-form" for JS targeting -->
                 <form id="contact-form" action="https://formspree.io/f/mwvyoqro" method="POST">
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" class="form-control" required placeholder="John Doe">
+                        <input type="text" id="name" name="name" class="form-control" required placeholder="Your name">
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" class="form-control" required placeholder="john@example.com">
+                        <input type="email" id="email" name="email" class="form-control" required placeholder="you@example.com">
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" class="form-control" required placeholder="Hello Shantanu, I'd like to discuss..."></textarea>
+                        <textarea id="message" name="message" class="form-control" required placeholder="Share details about a role, analytics project, or question..."></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
-                    <!-- Status message container -->
-                    <div id="form-status" class="form-status"></div>
+                    <button type="submit" class="btn btn-primary submit-btn">Send Message <i class="fas fa-paper-plane" aria-hidden="true"></i></button>
+                    <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
                 </form>
             </div>
         </section>
-    </div>
+    </main>
 
     <footer>
-        <p>&copy; 2026 Shantanu R. Mandawkar. Built with modern web standards.</p>
+        <p>&copy; 2027 Shantanu R. Mandawkar</p>
         <div class="social-links">
-            <a href="mailto:shantanumandavkar09@gmail.com" title="Email Me"><i class="fas fa-envelope"></i></a>
-            <!-- Secured external link -->
-            <a href="https://linkedin.com/in/shantanu-mandawkar-85a5372a9" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="tel:+917821903985" title="Call Me"><i class="fas fa-phone"></i></a>
+            <a href="mailto:shantanumandavkar09@gmail.com" aria-label="Email Shantanu" title="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <a href="https://github.com/Shantanurmandawkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://linkedin.com/in/shantanu-mandawkar-85a5372a9" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+            <a href="tel:+917821903985" aria-label="Call +91 7821903985" title="Phone"><i class="fas fa-phone" aria-hidden="true"></i></a>
         </div>
-        <p style="margin-top: 10px; font-size: 0.8rem;">Pune, Maharashtra</p>
+        <p style="margin-top: 10px; font-size: 0.85rem;">Pune, Maharashtra</p>
     </footer>
 
     <!-- External JavaScript -->
